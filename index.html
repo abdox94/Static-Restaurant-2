@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The King — Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080808;
+    --deep: #0E0D0C;
+    --surface: #151412;
+    --card: #1A1815;
+    --border: #2A2724;
+    --border-bright: #3A3530;
+    --gold: #C9A84C;
+    --gold-dim: #8A6E2F;
+    --gold-glow: rgba(201,168,76,0.07);
+    --text: #E8E2D8;
+    --text-muted: #8A8278;
+    --text-dim: #4A4540;
+    --nav-h: 54px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--black);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem 7rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.025) 59px, rgba(201,168,76,0.025) 60px),
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.015) 59px, rgba(201,168,76,0.015) 60px);
+    pointer-events: none;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 20%, rgba(0,0,0,0.75) 100%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-weight: 200;
+    font-size: clamp(0.58rem, 1.8vw, 0.7rem);
+    letter-spacing: 0.48em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeIn 0.9s ease 0.1s forwards;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 20vw, 12rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.88;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: fadeUp 1s ease 0.3s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title .the { color: var(--text-muted); font-weight: 400; font-size: 0.45em; display: block; margin-bottom: 0.1em; }
+  .hero-title .king { color: var(--text); display: block; }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    width: min(280px, 72vw);
+    opacity: 0;
+    animation: fadeIn 1s ease 0.9s forwards;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+  .hero-diamond {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .hero-tagline {
+    font-weight: 200;
+    font-size: clamp(0.62rem, 2vw, 0.76rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 1s ease 1.1s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.7s forwards;
+    z-index: 1;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: pulse-line 1.6s ease infinite;
+  }
+  .scroll-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  @keyframes pulse-line {
+    0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    49%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    50%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* ── Nav ── */
+  .nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,6,6,0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0.5rem;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 1.4rem;
+    height: var(--nav-h);
+    font-weight: 400;
+    font-size: 0.66rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: color 0.22s, border-color 0.22s;
+    flex-shrink: 0;
+  }
+  .nav a:hover { color: var(--text); }
+  .nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── Menu Body ── */
+  .menu-body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 1.25rem 5rem;
+  }
+
+  .section {
+    padding-top: 5rem;
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-header { margin-bottom: 0; }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 11vw, 5.5rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--border-bright);
+    line-height: 1;
+    display: block;
+    user-select: none;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+    font-weight: 400;
+    color: var(--text);
+    margin-top: -0.85rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* ── Items ── */
+  .item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1.5rem;
+    padding: 1.65rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .item::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    right: -1.25rem;
+    top: 0; bottom: 0;
+    background: var(--gold-glow);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .item:hover::before { opacity: 1; }
+  .item:last-child { border-bottom: none; }
+
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3.2vw, 1.15rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+  .item-desc {
+    font-size: 0.79rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.65;
+    grid-column: 1;
+  }
+  .item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .footer-rule {
+    width: 36px;
+    height: 1px;
+    background: var(--gold-dim);
+    margin: 1rem auto;
+  }
+  .footer-note {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  @media (min-width: 560px) {
+    .item::before { left: -1.5rem; right: -1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" aria-label="Restaurant header">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <p class="hero-eyebrow">Est. Baghdad</p>
+  <h1 class="hero-title">
+    <span class="the">The</span>
+    <span class="king">King</span>
+  </h1>
+  <div class="hero-divider" aria-hidden="true"><div class="hero-diamond"></div></div>
+  <p class="hero-tagline">Fine Dining &nbsp;&middot;&nbsp; An Experience Fit for Royalty</p>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Menu</span>
+  </div>
+</section>
+
+<nav class="nav-wrapper" aria-label="Menu categories">
+  <div class="nav">
+    <a href="#starters" data-target="starters">Starters</a>
+    <a href="#mains" data-target="mains">Mains</a>
+    <a href="#desserts" data-target="desserts">Desserts</a>
+    <a href="#drinks" data-target="drinks">Drinks</a>
+  </div>
+</nav>
+
+<main class="menu-body">
+
+  <section id="starters" class="section">
+    <div class="section-header">
+      <span class="section-num" aria-hidden="true">01</span>
+      <h2 class="section-title">Star<em>ters</em></h2>
+    </div>
+    <article class="item">
+      <div><p class="item-name">Smoked Aubergine Dip</p><p class="item-desc">Wood-fired eggplant blended with tahini, pomegranate molasses, and toasted pine nuts. Served with warm flatbread.</p></div>
+      <p class="item-price">4,500 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Saffron Lamb Kibbeh</p><p class="item-desc">Crisp bulgur shells filled with spiced minced lamb, caramelised onion, and a hint of cinnamon. Served with yoghurt.</p></div>
+      <p class="item-price">6,000 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Royal Mezze Plate</p><p class="item-desc">A curated selection of hummus, muhammara, tabbouleh, and labneh drizzled with cold-pressed olive oil and za'atar.</p></div>
+      <p class="item-price">7,500 IQD</p>
+    </article>
+  </section>
+
+  <section id="mains" class="section">
+    <div class="section-header">
+      <span class="section-num" aria-hidden="true">02</span>
+      <h2 class="section-title">Ma<em>ins</em></h2>
+    </div>
+    <article class="item">
+      <div><p class="item-name">Tigris River Fish</p><p class="item-desc">Whole grilled masgouf seasoned with turmeric, tamarind, and herbs. Served with saffron rice and grilled tomatoes.</p></div>
+      <p class="item-price">18,000 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Slow-Braised Lamb Shank</p><p class="item-desc">Tender bone-in shank braised eight hours in a spiced broth with dried limes and rose water. Served over fragrant rice.</p></div>
+      <p class="item-price">22,000 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">King's Kofta Royale</p><p class="item-desc">Hand-rolled wagyu beef kofta with sumac-pickled onions, roasted peppers, and tahini drizzle on a bed of herbed flatbread.</p></div>
+      <p class="item-price">20,000 IQD</p>
+    </article>
+  </section>
+
+  <section id="desserts" class="section">
+    <div class="section-header">
+      <span class="section-num" aria-hidden="true">03</span>
+      <h2 class="section-title">Des<em>serts</em></h2>
+    </div>
+    <article class="item">
+      <div><p class="item-name">Date & Cardamom Panna Cotta</p><p class="item-desc">Silky cream set with Medjool date syrup and cardamom, topped with candied pistachios and a saffron glaze.</p></div>
+      <p class="item-price">5,500 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Baklava Mille-Feuille</p><p class="item-desc">Layers of crisp filo, crushed walnuts, and orange blossom honey — reimagined in a delicate pastry stack.</p></div>
+      <p class="item-price">6,000 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Warm Halva Pudding</p><p class="item-desc">House-made tahini halva served warm with rose water custard sauce and a scattering of toasted sesame seeds.</p></div>
+      <p class="item-price">5,000 IQD</p>
+    </article>
+  </section>
+
+  <section id="drinks" class="section">
+    <div class="section-header">
+      <span class="section-num" aria-hidden="true">04</span>
+      <h2 class="section-title">Dri<em>nks</em></h2>
+    </div>
+    <article class="item">
+      <div><p class="item-name">Golden Qahwa</p><p class="item-desc">Traditional Arabic coffee brewed with green beans, saffron, and cardamom. Served in a dallah with Medjool dates.</p></div>
+      <p class="item-price">2,500 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Rose & Tamarind Cooler</p><p class="item-desc">House-pressed tamarind juice with rose water, a hint of sea salt, and crushed ice. Refreshing and complex.</p></div>
+      <p class="item-price">3,000 IQD</p>
+    </article>
+    <article class="item">
+      <div><p class="item-name">Mint & Lemon Spritz</p><p class="item-desc">Fresh-muddled mint, hand-squeezed lemon, and sparkling water finished with a drizzle of pomegranate syrup.</p></div>
+      <p class="item-price">2,500 IQD</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-logo">The King</p>
+  <div class="footer-rule"></div>
+  <p class="footer-note">Reservations welcome &nbsp;&middot;&nbsp; All prices inclusive of tax</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' }).observe = (function(orig) {
+    return function(el) { orig.call(this, el); };
+  })(IntersectionObserver.prototype.observe);
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+  sections.forEach(s => revealObs.observe(s));
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting)
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === e.target.id));
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => navObs.observe(s));
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.getElementById(link.dataset.target);
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - document.querySelector('.nav-wrapper').offsetHeight - 16, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
